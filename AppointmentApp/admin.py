@@ -3,24 +3,24 @@ from .models import Appointment
 
 @admin.action(description="make them confirmed")
 def confirm_appointment(model, req, queryset):
-    queryset.update(status='Confirmed')
+    queryset.update(status='CONFIRMED')
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
     actions = [confirm_appointment]
     list_display = (
-        "rason",
+        "reason",
         "status",
         "duration_minutes",
         "appointment_date",
     )
     list_filter = ("status", "appointment_date")
     list_editable = ("status",)
-    search_fields = ("rason", "status")
+    search_fields = ("reason", "status")
     ordering = ("-appointment_date",)
     fieldsets = (
         ("Description", {
-            "fields": ("rason", "prescription", "status"),
+            "fields": ("reason", "prescription", "status"),
         }),
         ("Date and Duration", {
             "fields": ("appointment_date", "duration_minutes"),

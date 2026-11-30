@@ -21,19 +21,18 @@ class User(AbstractUser):
     pass
 
 
-class Speciality(models.Model):
+class Specialty(models.Model):
     name = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.name
+
     class Meta:
-        verbose_name = "Speciality"
-        verbose_name_plural = "Specialities"
-    def __str__(self):
-        return self.name
-        
+        verbose_name = "Specialty"
+        verbose_name_plural = "Specialties"
+
 
 class Doctor(User):
     license_number = models.CharField(
@@ -44,8 +43,8 @@ class Doctor(User):
     phone = models.CharField(max_length=8, validators=[number_validator])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    specialities = models.ManyToManyField(
-        Speciality,
+    specialties = models.ManyToManyField(
+        Specialty,
         related_name="doctors",
     )
 
