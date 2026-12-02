@@ -1,0 +1,10 @@
+<h1>{{ spec.name }}</h1>
+
+<h2>Médecins</h2>
+<ul>
+    {% for doctor in liste %}
+        <li>{{ doctor }}</li>
+    {% empty %}
+        <li>Aucun médecin dans cette spécialité.</li>
+    {% endfor %}
+</ul>

@@ -6,9 +6,14 @@ from django.utils import timezone
 
 
 # Validateurs (définis AVANT les modèles qui les utilisent)
-number_validator = RegexValidator(
+phone_validator = RegexValidator(
     regex=r'^\d{8}$',
     message="Le numéro de téléphone doit contenir exactement 8 chiffres.",
+)
+
+national_id_validator = RegexValidator(
+    regex=r'^\d{8}$',
+    message="Le numéro d'identité nationale doit contenir exactement 8 chiffres.",
 )
 
 
@@ -18,7 +23,9 @@ def validate_birth_date(v):
 
 
 class User(AbstractUser):
-    pass
+    def __str__(self):
+        full_name = self.get_full_name()
+        return full_name or self.username
 
 
 class Specialty(models.Model):
@@ -40,7 +47,7 @@ class Doctor(User):
         unique=True,
         validators=[MinLengthValidator(6)],
     )
-    phone = models.CharField(max_length=8, validators=[number_validator])
+    phone = models.CharField(max_length=8, validators=[phone_validator])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     specialties = models.ManyToManyField(
@@ -52,14 +59,17 @@ class Doctor(User):
         verbose_name = "Doctor"
         verbose_name_plural = "Doctors"
 
+    def __str__(self):
+        return f"Dr. {super().__str__()} ({self.license_number})"
+
 
 class Patient(User):
     national_id = models.CharField(
         max_length=8,
         unique=True,
-        validators=[number_validator],
+        validators=[national_id_validator],
     )
-    phone = models.CharField(max_length=8, validators=[number_validator])
+    phone = models.CharField(max_length=8, validators=[phone_validator])
     birth_date = models.DateField(validators=[validate_birth_date])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -67,3 +77,6 @@ class Patient(User):
     class Meta:
         verbose_name = "Patient"
         verbose_name_plural = "Patients"
+
+    def __str__(self):
+        return f"{super().__str__()} ({self.national_id})"

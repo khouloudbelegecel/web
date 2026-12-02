@@ -16,7 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.urls import include
+from AccountApp.views import ListSpecialtiesView, addSpecialtyView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('addspecialty', addSpecialtyView.as_view(), name='addSpecialtyRoot'),
+    path('listspecialties-view', ListSpecialtiesView.as_view(), name='listSpecialtiesRoot'),
+    path('listspecialties-view/', ListSpecialtiesView.as_view()),
+    path('Account/', include('AccountApp.urls'))
 ]
